@@ -12,7 +12,7 @@ jobs:
 
        - name: Test HTML
          run: |
-           if grep -q "html" index.html; then
+           if grep -q "Salom" index.html; then
              echo "Test passed!"
            else
              echo "Test failed!"
