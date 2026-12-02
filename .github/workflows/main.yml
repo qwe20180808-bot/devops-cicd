@@ -3,9 +3,25 @@ name: CI Pipeline
 on:
   push:
     branches: [ main ]
+
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+       - uses: actions/checkout@v3
+
+       - name: Test HTML
+         run: |
+           if grep -q "html" index.html; then
+             echo "Test passed!"
+           else
+             echo "Test failed!"
+             exit 1
+           fi
+
   build:
     runs-on: ubuntu-latest
+    needs: test
     steps:
       - uses: actions/checkout@v3
 
